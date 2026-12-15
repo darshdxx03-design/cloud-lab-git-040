@@ -1,0 +1,28 @@
+name: CI-CD Pipeline
+on:
+push:
+branches: [main]
+permissions:
+contents: read
+pages: write
+id-token: write
+jobs:
+build-test-deploy:
+runs-on: ubuntu-latest
+environment: github-pages
+steps:
+- uses: actions/checkout@v4
+- uses: actions/setup-python@v5
+with:
+python-version: '3.11'
+- run: python test_app.py
+- run: |
+ mkdir site
+ python -c "from app import add; print('<h1>Result:', add(2,3), '</h1>')" \
+ > site/index.html
+ - uses: actions/configure-pages@v5
+ - uses: actions/upload-pages-artifact@v4
+ with:
+ path: site
+ - uses: actions/deploy-pages@v4
+ ```[cite: 1]
